@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mâm cơm Việt – Giới thiệu ẩm thực Việt Nam</title>
+  <meta name="description" content="Trang web demo giới thiệu ẩm thực ba miền Việt Nam – bài thuyết trình lập trình web lớp 12.">
+
+  <!-- Phông chữ có hỗ trợ đầy đủ dấu tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+
+  <!-- ============ THANH ĐIỀU HƯỚNG ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a class="brand" href="#trang-chu">Mâm cơm Việt</a>
+      <ul class="nav-links">
+        <li><a href="#gioi-thieu" data-key="1">Giới thiệu</a></li>
+        <li><a href="#mon-an" data-key="2">Món ăn</a></li>
+        <li><a href="#am-thanh" data-key="3">Âm thanh</a></li>
+        <li><a href="#video" data-key="4">Video</a></li>
+        <li><a href="#thanh-vien" data-key="5">Thành viên</a></li>
+      </ul>
+      <button class="btn-text-size" type="button" id="btnTextSize" aria-pressed="false">
+        Chữ to
+      </button>
+    </nav>
+  </header>
+
+  <main id="noi-dung">
+
+    <!-- ============ 1. VĂN BẢN: SLOGAN + GIỚI THIỆU ============ -->
+    <section class="hero" id="trang-chu">
+      <div class="container hero-text" id="gioi-thieu">
+        <p class="tag-chip" aria-hidden="true">&lt;h1&gt; &lt;p&gt;</p>
+        <h1 class="slogan">Ba miền,<br>một mâm cơm Việt</h1>
+        <p class="intro">
+          Nhắc đến Việt Nam, bên cạnh những danh lam thắng cảnh tuyệt đẹp hay bề dày lịch sử hào hùng,
+          sẽ thật thiếu sót nếu chúng ta bỏ qua nền văn hóa ẩm thực độc đáo trải dài trên mảnh đất hình chữ S.
+          Ẩm thực Việt Nam tựa như một bức tranh đa sắc màu, được dệt nên từ hương vị tinh tế, thanh tao của
+          <strong class="r-bac">miền Bắc</strong>, nét cay nồng, đậm đà của <strong class="r-trung">miền Trung</strong>
+          đầy nắng gió, cho đến sự ngọt ngào, phóng khoáng của <strong class="r-nam">miền Nam</strong> sông nước.
+        </p>
+        <p class="intro">
+          Hành trình khám phá ẩm thực ba miền không chỉ đơn thuần là thưởng thức những món ăn ngon, mà còn là cách
+          để thế hệ trẻ chúng ta chạm vào chiều sâu lịch sử, thấu hiểu nét đẹp tâm hồn của con người từng vùng đất,
+          từ đó thêm tự hào, trân trọng và góp phần lan tỏa tinh hoa bản sắc dân tộc ra khắp bạn bè năm châu.
+        </p>
+      </div>
+
+      <!-- Bộ ba miền: bấm vào để lọc món ăn theo miền -->
+      <div class="triptych" role="group" aria-label="Ba miền ẩm thực">
+        <button class="region region-bac" type="button" data-filter="bac">
+          <img src="assets/img/banh-chung.jpg" alt="" loading="eager">
+          <span class="region-body">
+            <span class="region-name">Miền Bắc</span>
+            <span class="region-taste">Thanh tao, tinh tế</span>
+            <span class="region-cta">Xem món miền Bắc</span>
+          </span>
+        </button>
+        <button class="region region-trung" type="button" data-filter="trung">
+          <img src="assets/img/mi-quang.png" alt="" loading="eager">
+          <span class="region-body">
+            <span class="region-name">Miền Trung</span>
+            <span class="region-taste">Cay nồng, đậm đà</span>
+            <span class="region-cta">Xem món miền Trung</span>
+          </span>
+        </button>
+        <button class="region region-nam" type="button" data-filter="nam">
+          <img src="assets/img/com-tam.jpg" alt="" loading="eager">
+          <span class="region-body">
+            <span class="region-name">Miền Nam</span>
+            <span class="region-taste">Ngọt ngào, phóng khoáng</span>
+            <span class="region-cta">Xem món miền Nam</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 2. DANH SÁCH MÓN ĂN (khung + hình ảnh) ============ -->
+    <section class="section" id="mon-an" aria-labelledby="tieu-de-mon-an">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="tieu-de-mon-an">Món ngon ba miền</h2>
+          <p class="tag-chip" aria-hidden="true">&lt;img&gt; &lt;article&gt; &lt;dialog&gt;</p>
+        </div>
+        <p class="lead">Chọn một miền để lọc, bấm vào món ăn để đọc câu chuyện đầy đủ.</p>
+
+        <div class="filters" role="group" aria-label="Lọc món ăn theo miền">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button type="button" class="filter" data-filter="bac" aria-pressed="false">Miền Bắc</button>
+          <button type="button" class="filter" data-filter="trung" aria-pressed="false">Miền Trung</button>
+          <button type="button" class="filter" data-filter="nam" aria-pressed="false">Miền Nam</button>
+        </div>
+
+        <p class="filter-status" id="filterStatus" aria-live="polite"></p>
+
+        <!-- Các thẻ món ăn được JavaScript tạo ra từ mảng dữ liệu trong js/main.js -->
+        <div class="dish-grid" id="dishGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ÂM THANH ============ -->
+    <section class="section section-audio" id="am-thanh" aria-labelledby="tieu-de-am-thanh">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="tieu-de-am-thanh">Lắng nghe ẩm thực Việt</h2>
+          <p class="tag-chip" aria-hidden="true">&lt;audio&gt;</p>
+        </div>
+
+        <figure class="audio-player">
+          <button class="play-btn" type="button" id="btnAudio" aria-controls="audioMain">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+            <span class="play-label">Phát</span>
+          </button>
+          <div class="audio-info">
+            <figcaption>
+              <span class="audio-title">Dấu ấn Việt Nam – Âm dương, Ngũ hành trong ẩm thực Việt</span>
+              <span class="audio-source">Nguồn: VTV4</span>
+            </figcaption>
+            <!-- Thẻ audio gốc của HTML5, có thanh điều khiển để tua -->
+            <audio id="audioMain" controls preload="metadata">
+              <source src="assets/audio/am-duong-ngu-hanh.mp3" type="audio/mpeg">
+              Trình duyệt của bạn không hỗ trợ thẻ audio.
+            </audio>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 4. VIDEO + IFRAME ============ -->
+    <section class="section" id="video" aria-labelledby="tieu-de-video">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="tieu-de-video">Xem: bản sắc văn hóa ẩm thực Việt</h2>
+          <p class="tag-chip" aria-hidden="true">&lt;video&gt; &lt;iframe&gt;</p>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-frame">
+            <!-- Video lưu trong thư mục assets, phát trực tiếp bằng thẻ video -->
+            <video controls preload="metadata" playsinline>
+              <source src="assets/video/trich-doan-am-thuc-viet.mp4" type="video/mp4">
+              Trình duyệt của bạn không hỗ trợ thẻ video.
+            </video>
+            <figcaption>
+              <strong>Video đặt trên trang</strong> – trích đoạn “Bản sắc văn hóa ẩm thực Việt”, nguồn VTV4.
+              Phát bằng thẻ <code>&lt;video&gt;</code> từ file lưu cùng trang web.
+            </figcaption>
+          </figure>
+
+          <figure class="media-frame">
+            <!-- Khung iframe nhúng video YouTube -->
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/AK8NIsD5yks"
+              title="Video YouTube về ẩm thực Việt Nam"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+            <figcaption>
+              <strong>Khung iframe</strong> – nhúng video từ YouTube, cần kết nối Internet.
+              <a href="https://www.youtube.com/watch?v=AK8NIsD5yks" target="_blank" rel="noopener">Mở trên YouTube</a>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. BẢNG THÀNH VIÊN ============ -->
+    <section class="section" id="thanh-vien" aria-labelledby="tieu-de-thanh-vien">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="tieu-de-thanh-vien">Thành viên đóng góp</h2>
+          <p class="tag-chip" aria-hidden="true">&lt;table&gt;</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="members">
+            <caption>Danh sách thành viên nhóm và phần việc phụ trách</caption>
+            <thead>
+              <tr>
+                <th scope="col">STT</th>
+                <th scope="col">Họ và tên</th>
+                <th scope="col">Vai trò</th>
+                <th scope="col">Phần phụ trách</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Thay "Họ tên thành viên" bằng tên thật của các bạn trong nhóm -->
+              <tr><td>1</td><td>Họ tên thành viên 1</td><td>Nhóm trưởng</td><td>Điều phối, tổng hợp nội dung</td></tr>
+              <tr><td>2</td><td>Họ tên thành viên 2</td><td>Nội dung</td><td>Tìm hiểu và viết giới thiệu món ăn</td></tr>
+              <tr><td>3</td><td>Họ tên thành viên 3</td><td>Giao diện</td><td>Thiết kế bố cục, viết CSS</td></tr>
+              <tr><td>4</td><td>Họ tên thành viên 4</td><td>Lập trình</td><td>Viết JavaScript: lọc món, hộp thoại</td></tr>
+              <tr><td>5</td><td>Họ tên thành viên 5</td><td>Đa phương tiện</td><td>Chuẩn bị âm thanh, video, hình ảnh</td></tr>
+              <tr><td>6</td><td>Họ tên thành viên 6</td><td>Thuyết trình</td><td>Trình bày trước lớp</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Mâm cơm Việt – sản phẩm demo môn Tin học 12, chủ đề lập trình web.</p>
+      <p class="shortcuts">Phím tắt khi thuyết trình: bấm <kbd>1</kbd>–<kbd>5</kbd> để chuyển nhanh giữa các phần, <kbd>Esc</kbd> để đóng hộp thoại.</p>
+    </div>
+  </footer>
+
+  <!-- Hộp thoại chi tiết món ăn -->
+  <dialog class="dish-dialog" id="dishDialog" aria-labelledby="dialogTitle">
+    <form method="dialog" class="dialog-close-form">
+      <button class="dialog-close" type="submit" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </form>
+    <img id="dialogImg" src="" alt="">
+    <div class="dialog-body">
+      <p class="dialog-region" id="dialogRegion"></p>
+      <h3 id="dialogTitle"></h3>
+      <p id="dialogText"></p>
+    </div>
+  </dialog>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
