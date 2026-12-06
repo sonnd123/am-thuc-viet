@@ -29,9 +29,6 @@
   --container: 1180px;
 }
 
-/* Chế độ "Chữ to" cho máy chiếu */
-html.big-text { font-size: 118%; }
-
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -215,8 +212,7 @@ kbd {
   overflow: hidden;
   color: #fff;
   text-align: left;
-  font: inherit;
-  cursor: pointer;
+  text-decoration: none;
   isolation: isolate;
 }
 
@@ -299,6 +295,31 @@ kbd {
 .lead { color: var(--ink-soft); margin: 0 0 1.5rem; max-width: 60ch; }
 
 /* ================= BỘ LỌC + LƯỚI MÓN ĂN ================= */
+/*
+  Lọc món chỉ bằng CSS, không cần JavaScript:
+  - Mỗi nút lọc là một liên kết tới một mốc: #mien-bac, #mien-trung, #mien-nam.
+  - Khi bấm, mốc đó trở thành ":target" (phần tử đang được trỏ tới trên thanh địa chỉ).
+  - CSS dùng ":has()" để biết mốc nào đang là :target rồi ẩn các món không thuộc miền đó.
+  - Nút "Tất cả" trỏ về #mon-an nên không mốc nào là :target → hiện đủ món.
+*/
+.loc-anchor { display: block; scroll-margin-top: 1rem; }
+
+#mon-an:has(#mien-bac:target)   .dish:not([data-region~="bac"])   { display: none; }
+#mon-an:has(#mien-trung:target) .dish:not([data-region~="trung"]) { display: none; }
+#mon-an:has(#mien-nam:target)   .dish:not([data-region~="nam"])   { display: none; }
+
+/* Khối chứa bộ lọc, dòng trạng thái và lưới món.
+   Dòng trạng thái nằm SAU lưới trong HTML (để bộ đếm CSS đếm xong mới hiện số),
+   nhưng dùng "order" để hiển thị ngay dưới bộ lọc. */
+.dish-area {
+  display: flex;
+  flex-direction: column;
+  counter-reset: mon;
+}
+.filters      { order: 1; }
+.filter-status { order: 2; }
+.dish-grid    { order: 3; }
+
 .filters {
   display: flex;
   gap: .5rem;
@@ -307,6 +328,8 @@ kbd {
 }
 
 .filter {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: .5rem 1.15rem;
   border: 2px solid var(--line);
@@ -314,48 +337,46 @@ kbd {
   background: #fff;
   color: var(--ink);
   font: 600 1rem var(--font-body);
-  cursor: pointer;
+  text-decoration: none;
   transition: background-color .2s, border-color .2s, color .2s;
 }
 .filter:hover { border-color: var(--ink); }
-.filter.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
-.filter[data-filter="bac"].is-active   { background: var(--bac);   border-color: var(--bac); }
-.filter[data-filter="trung"].is-active { background: var(--trung); border-color: var(--trung); }
-.filter[data-filter="nam"].is-active   { background: var(--nam);   border-color: var(--nam); }
 
+/* Nút đang được chọn: mặc định là "Tất cả" */
+.filter-all { background: var(--ink); border-color: var(--ink); color: #fff; }
+#mon-an:has(.loc-anchor:target) .filter-all { background: #fff; border-color: var(--line); color: var(--ink); }
+
+#mon-an:has(#mien-bac:target)   .filter-bac   { background: var(--bac);   border-color: var(--bac);   color: #fff; }
+#mon-an:has(#mien-trung:target) .filter-trung { background: var(--trung); border-color: var(--trung); color: #fff; }
+#mon-an:has(#mien-nam:target)   .filter-nam   { background: var(--nam);   border-color: var(--nam);   color: #fff; }
+
+/* Dòng trạng thái: bộ đếm CSS đếm số món đang hiện (món bị ẩn không được đếm) */
 .filter-status {
   margin: 0 0 1.5rem;
   font-size: .95rem;
   color: var(--ink-soft);
 }
+.filter-status::before { content: "Đang hiển thị " counter(mon) " món của "; }
+.filter-status::after  { content: "cả ba miền."; }
+#mon-an:has(#mien-bac:target)   .filter-status::after { content: "Miền Bắc."; }
+#mon-an:has(#mien-trung:target) .filter-status::after { content: "Miền Trung."; }
+#mon-an:has(#mien-nam:target)   .filter-status::after { content: "Miền Nam."; }
 
 .dish-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: start;
   gap: var(--gap);
 }
 
 .dish {
+  counter-increment: mon;
   display: flex;
   flex-direction: column;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   overflow: hidden;
-}
-.dish[hidden] { display: none; }
-
-.dish-btn {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
 }
 
 .dish-photo {
@@ -378,6 +399,7 @@ kbd {
 .dish[data-region~="nam"]   .dish-body { --tone: var(--nam); }
 
 .dish-region {
+  margin: 0;
   font-size: .9rem;
   font-weight: 600;
   color: var(--tone);
@@ -401,68 +423,32 @@ kbd {
   overflow: hidden;
 }
 
-.dish-more {
-  margin-top: auto;
-  padding-top: .5rem;
+/* Nút "Đọc tiếp" dùng thẻ <details>: khi mở (thuộc tính open),
+   CSS bỏ giới hạn 3 dòng để hiện đủ đoạn giới thiệu. */
+.dish:has(.dish-more[open]) .dish-summary {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.dish-more summary {
+  display: inline-block;
+  padding: .5rem 0 0;
   font-weight: 600;
   font-size: .95rem;
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-.dish-btn:hover .dish-name { text-decoration: underline; text-decoration-thickness: 2px; }
-
-/* ================= HỘP THOẠI MÓN ĂN ================= */
-.dish-dialog {
-  width: min(760px, calc(100% - 2rem));
-  max-height: calc(100vh - 2rem);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  color: var(--ink);
-  overflow: auto;
-}
-.dish-dialog::backdrop { background: rgb(30 43 36 / .7); }
-
-.dish-dialog img {
-  width: 100%;
-  max-height: 48vh;
-  object-fit: cover;
-}
-.dialog-body { padding: 1.5rem clamp(1.25rem, 4vw, 2.25rem) 2rem; }
-.dialog-region { margin: 0; font-weight: 600; color: var(--tone, var(--ink)); }
-.dish-dialog h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
-  line-height: 1.15;
-  margin: .25rem 0 1rem;
-}
-.dish-dialog p:last-child { margin: 0; max-width: 68ch; }
-
-.dialog-close-form { position: sticky; top: 0; height: 0; z-index: 2; }
-.dialog-close {
-  position: absolute;
-  top: .75rem;
-  right: .75rem;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgb(0 0 0 / .25);
+  list-style: none;              /* ẩn hình tam giác mặc định */
 }
-.dialog-close svg { width: 24px; height: 24px; stroke: var(--ink); stroke-width: 2.5; fill: none; }
+.dish-more summary::-webkit-details-marker { display: none; }
+.dish-more summary:hover { color: var(--tone); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .dish-dialog[open] { animation: pop .28s cubic-bezier(.2, .8, .2, 1); }
-  @keyframes pop {
-    from { transform: translateY(16px) scale(.97); opacity: 0; }
-    to   { transform: none; opacity: 1; }
-  }
-}
+.dish-more .less { display: none; }
+.dish-more[open] .more { display: none; }
+.dish-more[open] .less { display: inline; }
+
+.credit { margin: 1.5rem 0 0; font-size: .9rem; color: var(--ink-soft); }
 
 /* ================= ÂM THANH ================= */
 .section-audio { background: var(--ink); color: var(--paper); border-top: 0; }
@@ -476,27 +462,17 @@ kbd {
   flex-wrap: wrap;
 }
 
-.play-btn {
+/* Biểu tượng đĩa nhạc trang trí bên trái trình phát */
+.audio-icon {
   flex: none;
   width: 132px;
   height: 132px;
   border-radius: 50%;
-  border: 0;
   background: var(--nghe);
-  color: var(--ink);
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: .1rem;
-  cursor: pointer;
-  font: 700 1rem var(--font-body);
-  transition: transform .15s;
+  place-items: center;
 }
-.play-btn:active { transform: scale(.96); }
-.play-btn svg { width: 48px; height: 48px; fill: currentColor; }
-.play-btn .i-pause { display: none; }
-.play-btn.is-playing .i-play { display: none; }
-.play-btn.is-playing .i-pause { display: block; }
+.audio-icon svg { width: 56px; height: 56px; fill: var(--ink); }
 .section-audio :focus-visible { outline-color: var(--paper); }
 
 .audio-info { flex: 1 1 320px; display: grid; gap: 1rem; }
@@ -532,36 +508,6 @@ kbd {
   margin-top: .75rem;
   font-size: 1rem;
   color: var(--ink-soft);
-}
-
-/* Phương án dự phòng khi YouTube không nhúng được (mở bằng file://) */
-.yt-thumb {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: #000;
-}
-.yt-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: .75; }
-.yt-play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  padding: .8rem 1.4rem;
-  border-radius: 999px;
-  background: #c4302b;
-  color: #fff;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.yt-note {
-  margin: .75rem 0 0;
-  padding: .75rem 1rem;
-  border-left: 4px solid var(--nghe);
-  background: #fff;
-  font-size: .95rem;
 }
 
 /* ================= BẢNG THÀNH VIÊN ================= */
