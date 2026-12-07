@@ -29,35 +29,6 @@
         </p>
       </div>
 
-      <!-- Bộ ba miền: mỗi ô là một liên kết tới danh sách món đã lọc theo miền -->
-      <nav class="triptych" aria-label="Ba miền ẩm thực">
-        <a class="region region-bac" href="#mien-bac">
-          <img src="assets/img/banh-chung.jpg" alt="" loading="eager">
-          <span class="region-body">
-            <span class="region-name">Miền Bắc</span>
-            <span class="region-taste">Thanh tao, tinh tế</span>
-            <span class="region-cta">Xem món miền Bắc</span>
-          </span>
-        </a>
-        <a class="region region-trung" href="#mien-trung">
-          <img src="assets/img/mi-quang.png" alt="" loading="eager">
-          <span class="region-body">
-            <span class="region-name">Miền Trung</span>
-            <span class="region-taste">Cay nồng, đậm đà</span>
-            <span class="region-cta">Xem món miền Trung</span>
-          </span>
-        </a>
-        <a class="region region-nam" href="#mien-nam">
-          <img src="assets/img/com-tam.jpg" alt="" loading="eager">
-          <span class="region-body">
-            <span class="region-name">Miền Nam</span>
-            <span class="region-taste">Ngọt ngào, phóng khoáng</span>
-            <span class="region-cta">Xem món miền Nam</span>
-          </span>
-        </a>
-      </nav>
-    </section>
-
     <!-- ============ 2. DANH SÁCH MÓN ĂN (khung + hình ảnh) ============ -->
     <section class="section" id="mon-an" aria-labelledby="tieu-de-mon-an">
       <!-- Ba mốc dùng cho bộ lọc: liên kết #mien-bac làm mốc này thành :target
@@ -71,15 +42,8 @@
           <h2 id="tieu-de-mon-an">Món ngon ba miền</h2>
           <p class="tag-chip" aria-hidden="true">&lt;img&gt; &lt;article&gt; &lt;details&gt;</p>
         </div>
-        <p class="lead">Chọn một miền để lọc, bấm “Đọc tiếp” để xem đầy đủ phần giới thiệu món ăn.</p>
 
         <div class="dish-area">
-        <nav class="filters" aria-label="Lọc món ăn theo miền">
-          <a class="filter filter-all" href="#mon-an">Tất cả</a>
-          <a class="filter filter-bac" href="#mien-bac">Miền Bắc</a>
-          <a class="filter filter-trung" href="#mien-trung">Miền Trung</a>
-          <a class="filter filter-nam" href="#mien-nam">Miền Nam</a>
-        </nav>
 
         <!-- Mỗi món ăn là một thẻ <article>, ảnh đặt bằng thẻ <img>.
              data-region: miền của món (bac / trung / nam), dùng để lọc. -->
