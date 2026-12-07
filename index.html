@@ -2,25 +2,24 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mâm cơm Việt – Giới thiệu ẩm thực Việt Nam</title>
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  
-  <main id="noi-dung">
+  <main>
 
     <!-- ============ 1. VĂN BẢN: SLOGAN + GIỚI THIỆU ============ -->
     <section class="hero" id="trang-chu">
-      <div class="container hero-text" id="gioi-thieu">
-        <p class="tag-chip" aria-hidden="true">&lt;h1&gt; &lt;p&gt;</p>
+      <div class="container">
         <h1 class="slogan">Ba miền,<br>một mâm cơm Việt</h1>
         <p class="intro">
           Nhắc đến Việt Nam, bên cạnh những danh lam thắng cảnh tuyệt đẹp hay bề dày lịch sử hào hùng,
           sẽ thật thiếu sót nếu chúng ta bỏ qua nền văn hóa ẩm thực độc đáo trải dài trên mảnh đất hình chữ S.
           Ẩm thực Việt Nam tựa như một bức tranh đa sắc màu, được dệt nên từ hương vị tinh tế, thanh tao của
-          <strong class="r-bac">miền Bắc</strong>, nét cay nồng, đậm đà của <strong class="r-trung">miền Trung</strong>
-          đầy nắng gió, cho đến sự ngọt ngào, phóng khoáng của <strong class="r-nam">miền Nam</strong> sông nước.
+          <strong class="mien-bac">miền Bắc</strong>, nét cay nồng, đậm đà của <strong class="mien-trung">miền Trung</strong>
+          đầy nắng gió, cho đến sự ngọt ngào, phóng khoáng của <strong class="mien-nam">miền Nam</strong> sông nước.
         </p>
         <p class="intro">
           Hành trình khám phá ẩm thực ba miền không chỉ đơn thuần là thưởng thức những món ăn ngon, mà còn là cách
@@ -28,144 +27,102 @@
           từ đó thêm tự hào, trân trọng và góp phần lan tỏa tinh hoa bản sắc dân tộc ra khắp bạn bè năm châu.
         </p>
       </div>
+    </section>
 
     <!-- ============ 2. DANH SÁCH MÓN ĂN (khung + hình ảnh) ============ -->
-    <section class="section" id="mon-an" aria-labelledby="tieu-de-mon-an">
-      <!-- Ba mốc dùng cho bộ lọc: liên kết #mien-bac làm mốc này thành :target
-           và CSS sẽ chỉ hiện món miền Bắc (xem css/style.css). -->
-      <span class="loc-anchor" id="mien-bac"></span>
-      <span class="loc-anchor" id="mien-trung"></span>
-      <span class="loc-anchor" id="mien-nam"></span>
+    <section class="section" id="mon-an">
 
       <div class="container">
-        <div class="section-head">
-          <h2 id="tieu-de-mon-an">Món ngon ba miền</h2>
-          <p class="tag-chip" aria-hidden="true">&lt;img&gt; &lt;article&gt; &lt;details&gt;</p>
-        </div>
+        <h2>Món ngon ba miền</h2>
+        <div class="dish-list">
 
-        <div class="dish-area">
-
-        <!-- Mỗi món ăn là một thẻ <article>, ảnh đặt bằng thẻ <img>.
-             data-region: miền của món (bac / trung / nam), dùng để lọc. -->
-        <div class="dish-grid">
-
-          <article class="dish" data-region="bac">
-            <img class="dish-photo" src="assets/img/banh-chung.jpg" alt="Món Bánh chưng" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/banh-chung.jpg" alt="Món Bánh chưng">
             <div class="dish-body">
-              <p class="dish-region">Miền Bắc</p>
+              <p class="dish-region mien-bac">Miền Bắc</p>
               <h3 class="dish-name">Bánh chưng</h3>
               <p class="dish-summary">Bánh chưng – gói trọn hồn Tết và sự kiên nhẫn: Vuông vức trong màu xanh mướt của lá dong, bên trong là hạt nếp dẻo quánh ôm lấy đỗ xanh bùi bở và miếng ba chỉ béo mềm sau nhiều giờ canh lửa. Cắt miếng bánh chưng bằng lạt giang, nhìn thớ bánh mịn màng, nghe lòng chùng xuống bình yên – như thấy Tết đang gõ cửa.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="bac">
-            <img class="dish-photo" src="assets/img/pho.jpg" alt="Món Phở" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/pho.jpg" alt="Món Phở">
             <div class="dish-body">
-              <p class="dish-region">Miền Bắc</p>
+              <p class="dish-region mien-bac">Miền Bắc</p>
               <h3 class="dish-name">Phở</h3>
               <p class="dish-summary">Phở là một món ăn truyền thống của Việt Nam, được xem là một trong những món ăn tiêu biểu cho nền ẩm thực Việt Nam. Thành phần chính của phở là bánh phở và nước dùng cùng với thịt bò hoặc thịt gà cắt lát mỏng, hành. Nước dùng của phở bò thường được ninh từ xương ống bò kèm với các loại gia vị như quế, hồi, thảo quả nướng. Thịt bò thích hợp nhất để nấu phở là thịt, xương từ các giống bò ta (bò nội, bò vàng). Ngoài ra còn kèm theo các gia vị như: tương, tiêu, chanh, nước mắm, ớt…</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="bac">
-            <img class="dish-photo" src="assets/img/bun-cha.png" alt="Món Bún chả" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/bun-cha.png" alt="Món Bún chả">
             <div class="dish-body">
-              <p class="dish-region">Miền Bắc</p>
+              <p class="dish-region mien-bac">Miền Bắc</p>
               <h3 class="dish-name">Bún chả</h3>
               <p class="dish-summary">Bún chả là một món ăn của Việt Nam, bao gồm bún, chả thịt lợn nướng trên than hoa và bát nước mắm chua cay mặn ngọt. Món ăn xuất xứ từ miền Bắc Việt Nam, là thứ quà có sức sống lâu bền nhất của Hà Nội, nên có thể coi đây là một trong những đặc sản đặc trưng của ẩm thực Hà thành.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="trung">
-            <img class="dish-photo" src="assets/img/cao-lau.png" alt="Món Cao lầu" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/cao-lau.png" alt="Món Cao lầu">
             <div class="dish-body">
-              <p class="dish-region">Miền Trung</p>
+              <p class="dish-region mien-trung">Miền Trung</p>
               <h3 class="dish-name">Cao lầu</h3>
               <p class="dish-summary">Cao lầu là một loại mì màu vàng, dùng kèm với một ít nước dùng (hầm từ xương heo), có thịt xá xíu, tôm, thịt heo, ăn kèm với một số loại rau sống và bánh đa chiên (hoặc nướng). Gọi là cao lầu nên nhiều người cho rằng đây là món ăn của người Hoa nhưng không phải. Thậm chí, người Nhật còn cảm nhận chúng khá giống với mì udon của quốc gia họ nhưng khác nhau về cách chế biến và hương vị món ăn. Sự thật, cao lầu là món ăn của người Việt và nổi tiếng tại khu vực miền Trung.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="trung">
-            <img class="dish-photo" src="assets/img/mi-quang.png" alt="Món Mì Quảng" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/mi-quang.png" alt="Món Mì Quảng">
             <div class="dish-body">
-              <p class="dish-region">Miền Trung</p>
+              <p class="dish-region mien-trung">Miền Trung</p>
               <h3 class="dish-name">Mì Quảng</h3>
               <p class="dish-summary">Mì Quảng là món ăn đặc sản trứ danh của xứ Quảng (Quảng Nam và Đà Nẵng), nổi tiếng với sợi mì dẹt làm từ bột gạo cùng phần nước dùng đậm đà chan vừa đủ. Món ăn này không chỉ quen thuộc trong bữa sáng hay bữa trưa hằng ngày mà còn là niềm tự hào ẩm thực của người miền Trung.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="trung nam">
-            <img class="dish-photo" src="assets/img/banh-xeo.jpg" alt="Món Bánh xèo" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/banh-xeo.jpg" alt="Món Bánh xèo">
             <div class="dish-body">
-              <p class="dish-region">Miền Trung &amp; Miền Nam</p>
+              <p class="dish-region mien-trung">Miền Trung &amp; Miền Nam</p>
               <h3 class="dish-name">Bánh xèo</h3>
               <p class="dish-summary">Bánh xèo là món ăn dân dã và quen thuộc trong nền ẩm thực Việt Nam, đặc biệt phổ biến ở miền Trung và miền Nam. Bánh được làm từ bột gạo, kết hợp với nghệ tạo nên màu vàng bắt mắt, bên trong có nhân tôm, thịt, giá đỗ và hành lá. Điểm hấp dẫn của bánh xèo là lớp vỏ vàng giòn, phần nhân thơm ngon, béo ngậy, thường được ăn kèm với rau sống, bánh tráng và nước mắm chua ngọt. Sự hòa quyện giữa nhiều hương vị và nguyên liệu đã tạo nên sức hấp dẫn riêng cho món ăn truyền thống này.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="nam">
-            <img class="dish-photo" src="assets/img/com-tam.jpg" alt="Món Cơm tấm" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/com-tam.jpg" alt="Món Cơm tấm">
             <div class="dish-body">
-              <p class="dish-region">Miền Nam</p>
+              <p class="dish-region mien-nam">Miền Nam</p>
               <h3 class="dish-name">Cơm tấm</h3>
               <p class="dish-summary">Cơm tấm là một trong những món ăn truyền thống nổi tiếng, đặc biệt phổ biến ở miền Nam Việt Nam. Món ăn được chế biến từ những hạt gạo tấm nhỏ, thường ăn kèm với sườn nướng, bì, chả trứng, trứng ốp la và nước mắm chua ngọt. Sự kết hợp giữa hạt cơm mềm, miếng sườn thơm ngon cùng nước mắm đậm đà tạo nên hương vị đặc trưng khó quên. Không chỉ hấp dẫn bởi hương vị, cơm tấm còn là nét đặc sắc trong văn hóa ẩm thực của người Việt.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="nam">
-            <img class="dish-photo" src="assets/img/banh-mi.jpg" alt="Món Bánh mì" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/banh-mi.jpg" alt="Món Bánh mì">
             <div class="dish-body">
-              <p class="dish-region">Miền Nam</p>
+              <p class="dish-region mien-nam">Miền Nam</p>
               <h3 class="dish-name">Bánh mì</h3>
               <p class="dish-summary">Bánh mì – bản giao hưởng của sự giòn rụm và phóng khoáng: Lớp vỏ mỏng vàng ươm vỡ vụn khi cắn, nhường chỗ cho ruột bông nhẹ thấm đẫm vị béo ngậy của pate, mặn mà của thịt nguội hay chả lụa, chua ngọt giòn sần sật của đồ chua, thêm chút cay nồng của ớt và mùi thơm ngò gai. Ăn một miếng là thấy cả sự linh hoạt, nhanh gọn mà chẳng hề qua loa của người Việt.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="nam">
-            <img class="dish-photo" src="assets/img/ca-kho-to.png" alt="Món Cá kho tộ" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/ca-kho-to.png" alt="Món Cá kho tộ">
             <div class="dish-body">
-              <p class="dish-region">Miền Nam</p>
+              <p class="dish-region mien-nam">Miền Nam</p>
               <h3 class="dish-name">Cá kho tộ</h3>
               <p class="dish-summary">Cá kho tộ là món ăn nổi tiếng với những khúc cá được kho trong nồi đất cùng nước mắm, đường, tiêu, hành, tỏi và nước màu, tạo nên màu nâu cánh gián đẹp mắt cùng hương vị đậm đà, thơm ngon. Cá kho tộ thường được ăn kèm với cơm trắng nóng hổi, không chỉ là món ăn quen thuộc trong bữa cơm gia đình mà còn là nét đặc trưng trong văn hóa ẩm thực của người dân Nam Bộ.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
-          <article class="dish" data-region="nam">
-            <img class="dish-photo" src="assets/img/hu-tieu.png" alt="Món Hủ tiếu Nam Vang" loading="lazy">
+          <article class="dish">
+            <img src="assets/img/hu-tieu.png" alt="Món Hủ tiếu Nam Vang">
             <div class="dish-body">
-              <p class="dish-region">Miền Nam</p>
+              <p class="dish-region mien-nam">Miền Nam</p>
               <h3 class="dish-name">Hủ tiếu Nam Vang</h3>
               <p class="dish-summary">Hủ tiếu Nam Vang là món ăn nổi tiếng có nguồn gốc từ Phnom Penh (Campuchia), được người Hoa sáng tạo và du nhập vào miền Nam Việt Nam, sau đó trở thành món ăn đặc trưng của ẩm thực Nam Bộ. Món ăn hấp dẫn với sợi hủ tiếu dai mềm, nước dùng ngọt thanh được nấu từ xương heo, kết hợp cùng thịt bằm, tôm, trứng cút, gan và các loại rau ăn kèm. Với hương vị đậm đà, thơm ngon và cách chế biến phong phú, hủ tiếu Nam Vang đã trở thành món ăn quen thuộc và được yêu thích ở nhiều vùng miền Việt Nam.</p>
-              <details class="dish-more">
-                <summary><span class="more">Đọc tiếp</span><span class="less">Thu gọn</span></summary>
-              </details>
             </div>
           </article>
 
@@ -174,44 +131,28 @@
     </section>
 
     <!-- ============ 3. ÂM THANH ============ -->
-    <section class="section section-audio" id="am-thanh" aria-labelledby="tieu-de-am-thanh">
+    <section class="section section-audio" id="am-thanh">
       <div class="container">
-        <div class="section-head">
-          <h2 id="tieu-de-am-thanh">Lắng nghe ẩm thực Việt</h2>
-          <p class="tag-chip" aria-hidden="true">&lt;audio&gt;</p>
-        </div>
+        <h2>Lắng nghe ẩm thực Việt</h2>
 
-        <figure class="audio-player">
-          <div class="audio-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg>
-          </div>
-          <div class="audio-info">
-            <figcaption>
-              <span class="audio-title">Dấu ấn Việt Nam – Âm dương, Ngũ hành trong ẩm thực Việt</span>
-              <span class="audio-source">Nguồn: VTV4</span>
-            </figcaption>
-            <!-- Thẻ audio gốc của HTML5: thuộc tính controls hiện nút phát, tua, âm lượng -->
-            <audio controls preload="metadata">
-              <source src="assets/audio/am-duong-ngu-hanh.mp3" type="audio/mpeg">
-              Trình duyệt của bạn không hỗ trợ thẻ audio.
-            </audio>
-          </div>
-        </figure>
+        <p class="audio-title">Dấu ấn Việt Nam – Âm dương, Ngũ hành trong ẩm thực Việt</p>
+        <p>Nguồn: VTV4</p>
+        <!-- controls để hiện nút phát, tua, âm lượng -->
+        <audio controls>
+          <source src="assets/audio/am-duong-ngu-hanh.mp3" type="audio/mpeg">
+          Trình duyệt của bạn không hỗ trợ thẻ audio.
+        </audio>
       </div>
     </section>
 
     <!-- ============ 4. VIDEO + IFRAME ============ -->
-    <section class="section" id="video" aria-labelledby="tieu-de-video">
+    <section class="section" id="video">
       <div class="container">
-        <div class="section-head">
-          <h2 id="tieu-de-video">Xem: bản sắc văn hóa ẩm thực Việt</h2>
-          <p class="tag-chip" aria-hidden="true">&lt;video&gt; &lt;iframe&gt;</p>
-        </div>
+        <h2>Xem: bản sắc văn hóa ẩm thực Việt</h2>
 
-        <div class="media-grid">
           <figure class="media-frame">
-            <!-- Video lưu trong thư mục assets, phát trực tiếp bằng thẻ video -->
-            <video controls preload="metadata" playsinline>
+            <!-- Video lưu trong thư mục assets -->
+            <video controls>
               <source src="assets/video/trich-doan-am-thuc-viet.mp4" type="video/mp4">
               Trình duyệt của bạn không hỗ trợ thẻ video
             </video>
@@ -226,7 +167,6 @@
             <iframe
               src="https://www.youtube-nocookie.com/embed/AK8NIsD5yks"
               title="Video YouTube về ẩm thực Việt Nam"
-              loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen></iframe>
@@ -235,26 +175,21 @@
               <a href="https://www.youtube.com/watch?v=AK8NIsD5yks" target="_blank" rel="noopener">Mở trên YouTube</a>
             </figcaption>
           </figure>
-        </div>
       </div>
     </section>
 
     <!-- ============ 5. BẢNG THÀNH VIÊN ============ -->
-    <section class="section" id="thanh-vien" aria-labelledby="tieu-de-thanh-vien">
+    <section class="section" id="thanh-vien">
       <div class="container">
-        <div class="section-head">
-          <h2 id="tieu-de-thanh-vien">Thành viên đóng góp</h2>
-          <p class="tag-chip" aria-hidden="true">&lt;table&gt;</p>
-        </div>
+        <h2>Thành viên đóng góp</h2>
 
-        <div class="table-wrap">
-          <table class="members">
+        <table>
             <caption>Danh sách thành viên nhóm và vai trò</caption>
             <thead>
               <tr>
-                <th scope="col">STT</th>
-                <th scope="col">Họ và tên</th>
-                <th scope="col">Vai trò</th>
+                <th>STT</th>
+                <th>Họ và tên</th>
+                <th>Vai trò</th>
               </tr>
             </thead>
             <tbody>
@@ -268,8 +203,7 @@
               <tr><td>8</td><td>Phùng Tuấn Minh</td><td>Sưu tầm ảnh, video, tệp âm thanh</td></tr>
               <tr><td>9</td><td>Vũ Đức Minh</td><td>Sưu tầm ảnh, video, tệp âm thanh</td></tr>
             </tbody>
-          </table>
-        </div>
+        </table>
       </div>
     </section>
   </main>
